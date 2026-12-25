@@ -1,0 +1,13 @@
+.env*
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ty/
+*.pem
+*.key
+*.tfstate*
+*.tfvars
+.terraform/
+.DS_Store
+artifacts/

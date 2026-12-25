@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="232" viewBox="0 0 1200 232"
+     role="img" aria-labelledby="name" lang="en">
+<title id="name">Lindevoort · Fictional municipality · Identity continuity</title>
+<rect width="1200" height="232" fill="white"/>
+<g transform="translate(40 18) scale(1.38)" fill="#17436d">
+<path fill-rule="evenodd" d="M1 45V19l11-7v33zm4-20h3v6H5zm0 10h3v6H5z
+ M32 45V12l11 7v26zm4-20h3v6h-3zm0 10h3v6h-3z
+ M14 45V12l8-10 8 10v33H14zm5 0h6V34a3 3 0 0 0-6 0z"/>
+<circle cx="22" cy="18" r="5.4" fill="white"/>
+<path d="M22 14v4l3 2" fill="none" stroke="#17436d" stroke-width="1.8"/>
+</g>
+<g font-family="Arial, Helvetica, sans-serif">
+  <text x="116" y="67" font-size="46" font-weight="700" letter-spacing="-1" fill="#17436d">Lindevoort</text>
+  <path d="M383 31v42" stroke="#bccfdd" stroke-width="2"/>
+  <text x="407" y="63" font-size="32" fill="#294965">Fictional municipality</text>
+  <text x="1156" y="62" text-anchor="end" font-size="30" fill="#425969">IAM 2027</text>
+  <path d="M0 104H1140Q1200 104 1200 164V232H0Z" fill="#17436d"/>
+  <text x="42" y="187" font-size="56" font-weight="700" fill="white">Identity continuity</text>
+</g>
+</svg>

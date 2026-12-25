@@ -1,0 +1,6 @@
+*
+!*.py
+!pyproject.toml
+!requirements.lock
+!tests/
+**/__pycache__

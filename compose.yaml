@@ -1,0 +1,84 @@
+services:
+  seed:
+    build: .
+    user: "0:0"
+    network_mode: none
+    command: ["python", "realms.py"]
+    volumes: ["realm:/realm"]
+  broker:
+    image: quay.io/keycloak/keycloak:26.8.3@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
+    command: ["start-dev", "--import-realm", "--health-enabled=true"]
+    environment:
+      KC_HOSTNAME: http://localhost:8080
+    networks: [lab]
+    volumes:
+      - type: volume
+        source: realm
+        target: /opt/keycloak/data/import
+        read_only: true
+        volume:
+          subpath: broker
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/9000 &&
+          printf 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 &&
+          grep -q '"UP"' <&3
+      interval: 3s
+      timeout: 5s
+      retries: 60
+  # Stands in for Entra ID. The lab reaches it through a relay on port 8090.
+  directory:
+    image: quay.io/keycloak/keycloak:26.8.3@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
+    command:
+      - start-dev
+      - --import-realm
+      - --health-enabled=true
+      - --http-port=8091
+      - --http-management-port=9001
+    environment:
+      KC_HOSTNAME: http://localhost:8090
+    network_mode: service:broker
+    volumes:
+      - type: volume
+        source: realm
+        target: /opt/keycloak/data/import
+        read_only: true
+        volume:
+          subpath: directory
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/9001 &&
+          printf 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 &&
+          grep -q '"UP"' <&3
+      interval: 3s
+      timeout: 5s
+      retries: 60
+  lab:
+    build: .
+    network_mode: service:broker
+    volumes: ["realm:/realm:ro"]
+    environment:
+      - LANGUAGE
+      - TRACE_ID
+      - FORMAT
+      - LAB_DEBUG
+    depends_on:
+      broker:
+        condition: service_healthy
+      directory:
+        condition: service_healthy
+networks:
+  lab:
+    internal: true
+volumes:
+  realm:
