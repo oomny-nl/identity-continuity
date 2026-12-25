@@ -8,6 +8,10 @@ De dossierapplicatie vertrouwt één Keycloak-server. Normaal stuurt Keycloak ie
 
 In deze proef speelt een tweede Keycloak-server de rol van Entra ID. [Lees wat er verandert met de echte dienst](#voordat-je-entra-id-koppelt).
 
+[Bekijk de storing · 64 s](walkthroughs/identity-continuity.nl.mp4) · [Lees de stappen](walkthroughs/identity-continuity.nl.md)
+
+[![De stappen van de lokale proef · identity-continuity](walkthrough.nl.gif)](walkthroughs/identity-continuity.nl.mp4)
+
 ## Zelf uitvoeren
 
 ```sh

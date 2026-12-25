@@ -8,6 +8,10 @@ The case desk trusts one Keycloak server. Keycloak normally sends everyone to th
 
 In this lab a second Keycloak server stands in for Entra ID. [Read what changes with the real service](#before-you-connect-entra-id).
 
+[Watch the outage · 64 s](walkthroughs/identity-continuity.en.mp4) · [Read the transcript](walkthroughs/identity-continuity.en.md)
+
+[![Local outcomes in order · identity-continuity](walkthrough.en.gif)](walkthroughs/identity-continuity.en.mp4)
+
 ## Run the case
 
 ```sh
