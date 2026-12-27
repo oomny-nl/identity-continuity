@@ -20,6 +20,8 @@ updates:
     ignore:
       - dependency-name: python
         update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      # The browsers in this image must match playwright in requirements.lock. Update both by hand.
+      - dependency-name: playwright/python
   - package-ecosystem: docker-compose
     directory: /
     schedule:
